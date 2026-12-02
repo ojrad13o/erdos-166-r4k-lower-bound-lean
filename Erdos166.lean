@@ -2774,7 +2774,6 @@ theorem w1c {K : Type*} [Field K] [Fintype K] [DecidableEq K] (p : ℕ) [Fact p.
   exact this
 
 -- W2a chain: FULL merge (p163_full)
-set_option maxHeartbeats 1000000 in
 theorem w2a {K : Type*} [Field K] [Fintype K] [DecidableEq K] (p : ℕ) [Fact p.Prime]
     [CharP K p] (L k : ℕ) (hk : 640 * p * (12 * L + 2) ≤ k)
     (ω : {x // x ∈ Pts K p} → Finset ℕ)
@@ -2799,7 +2798,7 @@ theorem w2a {K : Type*} [Field K] [Fintype K] [DecidableEq K] (p : ℕ) [Fact p.
   rw [e] at h1
   have hx : 2 * (14 * (3 * L + 2) * (p ^ 3 + 1)) ≤ (p - 1) * (2 * k ^ 2) :=
     le_trans (param_x0 p L hp2) (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left hk 2)))
-  exact le_trans (density_arith p (2 * k ^ 2) (14 * (3 * L + 2)) (c : ℝ) hp2 (by positivity) hx h1) hc
+  exact le_trans (density_arith p (2 * k ^ 2) (14 * (3 * L + 2)) (c : ℝ) hp2 (Nat.cast_nonneg c) hx h1) hc
 
 -- W2b chain: S1, H16a, H16b, H20, H15, H19
 lemma w2b (Vs : Finset ℕ) (adj : ℕ → ℕ → Prop) [DecidableRel adj] (hirr : ∀ u, ¬ adj u u)
