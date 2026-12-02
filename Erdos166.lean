@@ -2774,6 +2774,7 @@ theorem w1c {K : Type*} [Field K] [Fintype K] [DecidableEq K] (p : ℕ) [Fact p.
   exact this
 
 -- W2a chain: FULL merge (p163_full)
+set_option maxHeartbeats 1000000 in
 theorem w2a {K : Type*} [Field K] [Fintype K] [DecidableEq K] (p : ℕ) [Fact p.Prime]
     [CharP K p] (L k : ℕ) (hk : 640 * p * (12 * L + 2) ≤ k)
     (ω : {x // x ∈ Pts K p} → Finset ℕ)
